@@ -9,6 +9,7 @@ app.get("/", (req, res) => {
   res.json({
     message: process.env.APP_MESSAGE || "Hello",
     pod: os.hostname(),
+    version: "1.1",
   });
 });
 
