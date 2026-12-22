@@ -21,11 +21,13 @@ spec:
     spec:
       containers:
         - name: app
-          image: hello-node:1.0
+          image: hello-node:1.1
           ports:
             - containerPort: 3000
           envFrom:
             - configMapRef:
+                name: hello-config
+            - secretRef:
                 name: hello-secret
           readinessProbe:      # traffic নেওয়ার জন্য প্রস্তুত কি না
             httpGet: { path: /health, port: 3000 }
